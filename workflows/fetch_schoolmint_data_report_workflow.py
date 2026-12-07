@@ -137,9 +137,6 @@ def fetch_report(data_sources: list[DataSource], cloud_client: CloudStorageClien
             if data_source.source_type == DataSourceTypes.REGIONAL:
                 check_for_deleted_columns(df_file)
                 df_file = df_file.rename(columns=COLUMN_RENAME_MAP)
-                if check_for_new_columns(df_file):
-                    logging.info("Filtering out new columns that are not in the config.")
-                    df_file = df_file[list(COLUMN_RENAME_MAP.values())]
 
             bucket = os.getenv("BUCKET")
             csv_upload_path = data_source.generate_upload_path()
